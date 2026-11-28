@@ -66,6 +66,7 @@ public class Ledger {
             // what Sprout owes each customer
             Map.entry(Pattern.compile(CUSTOMER + "cash$"), new AccountType(Kind.LIABILITY, false)),
             Map.entry(Pattern.compile(CUSTOMER + "withdrawal-hold$"), new AccountType(Kind.LIABILITY, false)),
+            Map.entry(Pattern.compile(CUSTOMER + "dispute-hold$"), new AccountType(Kind.LIABILITY, false)),
             Map.entry(Pattern.compile(CUSTOMER + "order-hold$"), new AccountType(Kind.LIABILITY, false)),
             Map.entry(Pattern.compile(CUSTOMER + "unsettled$"), new AccountType(Kind.LIABILITY, false)),
             // what a customer owes Sprout (an intraday loss bigger than their money)

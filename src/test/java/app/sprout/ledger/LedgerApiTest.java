@@ -249,6 +249,8 @@ class LedgerApiTest {
         UUID user = UUID.randomUUID();
         deposit(user, "250.75");
         postEntry(entry("hold:" + UUID.randomUUID(), cash(user), "DEBIT", "50.25", hold(user), "CREDIT", "50.25"));
+        postEntry(entry("dispute:" + UUID.randomUUID(), cash(user), "DEBIT", "25.00",
+                "customer:" + user + ":dispute-hold", "CREDIT", "25.00"));
         mvc.perform(get("/v1/trial-balance")).andExpect(status().isOk()).andExpect(MATCHES_CONTRACT)
                 .andExpect(jsonPath("$.balanced").value(true));
     }
